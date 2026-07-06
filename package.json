@@ -1,0 +1,14 @@
+{
+  "name": "dev-notes",
+  "version": "1.0.0",
+  "description": "My personal programming learning knowledge base",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
