@@ -1,6 +1,6 @@
 # Process Memory Layout
 
-> **Topic:** Memory & internals · **Difficulty for me:** 🔴 hard
+> **Topic:** Memory & internals
 >
 > How the operating system arranges a program's memory, how the stack and heap
 > grow, and where each kind of variable actually lives.
@@ -128,7 +128,7 @@ gets its own small stack** (starts around 8 KB), and these stacks are
 heap memory), not the one fixed hardware stack in the diagram.
 :::
 
-## Points I found tricky (my weak spots)
+## Key points to remember
 
 - **Direction of growth is opposite.** Stack goes down (high→low), heap goes up
   (low→high). They aim at the shared `free space` between them.
@@ -142,8 +142,9 @@ heap memory), not the one fixed hardware stack in the diagram.
   keep data alive past that, it must live on the heap (that's what "escaping"
   means).
 
-## One-line mental model
+## Summary
 
-> **`.text`** = my code · **`.data`/`.bss`** = my globals · **Stack** = fast,
-> automatic, per-call scratch space · **Heap** = big, long-lived, GC-managed
-> storage — and stack & heap grow toward each other through the free space.
+> **`.text`** = the program's code · **`.data`/`.bss`** = globals · **Stack** =
+> fast, automatic, per-call scratch space · **Heap** = big, long-lived,
+> GC-managed storage — and stack & heap grow toward each other through the free
+> space.

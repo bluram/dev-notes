@@ -59,7 +59,7 @@ This is the same wraparound as [Integer Overflow](/fundamentals/integer-overflow
 just at the bottom edge. It's a classic source of bugs in loops like
 `for i := uint(...); i >= 0; i--` — that condition is **always true**.
 
-## My takeaway
+## Summary
 
 > Bits carry no sign. `int` vs `uint` only tells the *compiler* which
 > instructions to use so the CPU interprets the top bit as a sign or as value.

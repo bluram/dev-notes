@@ -12,8 +12,7 @@ understand.
 - [Memory & Cache](/fundamentals/memory-and-cache) — right-sizing types to save RAM and hit the cache
 - [Struct Alignment & Padding](/fundamentals/alignment) — why field order changes a struct's size
 
-## Memory & pointers
+## Memory
 
 - [Memory Layout](/fundamentals/memory-layout) — the process address space: `.text`, `.data`, `.bss`, heap, stack
-- [Pointer Arithmetic & Offsets](/fundamentals/pointer-arithmetic) — stepping a pointer by a byte offset with `unsafe`
 - [Endianness](/fundamentals/endianness) — big-endian vs little-endian byte order

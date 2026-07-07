@@ -1,6 +1,6 @@
 # Integer Overflow
 
-> **Fundamentals** · reading · **Difficulty for me:** 🔴 hard
+> **Fundamentals** · reading
 >
 > Why `230 + 26` can equal `0`, and what physically happens to the "lost" bit.
 
@@ -64,7 +64,7 @@ x += 26
 fmt.Println(x) // 0
 ```
 
-## My takeaway
+## Summary
 
 > A fixed-width integer is a ring, not a line. Adding doesn't go "off the end" —
 > it loops, and any bit that doesn't fit the width is thrown away.

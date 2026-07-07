@@ -51,7 +51,7 @@ Ordering fields largest → smallest can shrink a struct and pack more per cache
 line — see [Struct Alignment & Padding](/fundamentals/alignment).
 :::
 
-## My takeaway
+## Summary
 
 > Right-sizing types isn't just tidiness. Smaller values → more per cache line →
 > fewer slow RAM trips → less memory **and** more speed.

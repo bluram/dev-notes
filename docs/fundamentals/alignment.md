@@ -1,6 +1,6 @@
 # Struct Alignment & Padding
 
-> **Fundamentals** · reading · **Difficulty for me:** 🔴 hard
+> **Fundamentals** · reading
 >
 > *Why* the CPU cares where a value sits in memory, and how that leads to padding
 > and struct sizes.
@@ -153,7 +153,7 @@ unsafe.Alignof(int64(0))    // 8
 unsafe.Offsetof(Bad{}.b)    // 8  ← the gap padding created
 ```
 
-Those offsets are exactly the addresses the [pointer-offset trick](/fundamentals/pointer-arithmetic)
+Those offsets are exactly the addresses the [pointer-offset trick](/go/internals/pointer-arithmetic)
 walks through — padding is why a field isn't always where you'd naively expect.
 
 ::: tip Modern 64-bit machines
@@ -162,7 +162,7 @@ A 64-bit machine works the same way with **8-byte** blocks — which is exactly 
 `int64` aligns to 8 there, and a single aligned `int64` is just **1 read**.
 :::
 
-## My takeaway
+## Summary
 
 > The CPU grabs memory in fixed word-size blocks and only on block edges.
 > **Alignment** = putting a value where it fits in the fewest whole blocks (fewest

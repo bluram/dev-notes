@@ -44,7 +44,7 @@ happens: an 8-bit add produces at most 8 bits of result *in that window*, and th
 9th carry bit falls outside `AL` and is dropped. The register size **is** the
 wraparound boundary.
 
-## My takeaway
+## Summary
 
 > The CPU never resizes itself to your data. It keeps big fixed registers and
 > operates on a small sub-register window (`AL`) for small types — and the edge
