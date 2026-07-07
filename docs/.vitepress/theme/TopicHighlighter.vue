@@ -4,20 +4,29 @@
 // Unbuffered task lights up "Unbuffered"). VitePress only marks exact page
 // matches, so we add our own `topic-active` class.
 import { watch, nextTick, onMounted } from 'vue'
-import { useRoute } from 'vitepress'
+import { useRoute, useData } from 'vitepress'
 import { resolveNode, normalizePath } from '../data/docs.js'
 
 const route = useRoute()
+const { site } = useData()
+
+// Both route.path and sidebar hrefs include the site base (/dev-notes/...);
+// docs.js links are base-less. Strip the base so comparisons line up.
+function stripBase(p) {
+  const base = site.value.base
+  if (base && base !== '/' && p.startsWith(base)) p = '/' + p.slice(base.length)
+  return normalizePath(p)
+}
 
 function update() {
   if (typeof document === 'undefined') return
-  const node = resolveNode(route.path)
+  const node = resolveNode(stripBase(route.path))
   const target = node && node.link ? normalizePath(node.link) : null
 
   for (const a of document.querySelectorAll('.VPSidebar a[href]')) {
     a.classList.remove('topic-active')
     if (target) {
-      const href = normalizePath(new URL(a.href).pathname)
+      const href = stripBase(new URL(a.href).pathname)
       if (href === target) a.classList.add('topic-active')
     }
   }

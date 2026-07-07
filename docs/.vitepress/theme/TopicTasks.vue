@@ -3,16 +3,26 @@
 // Select a parent doc (Channels) → all its subtree's tasks; select a child
 // (Buffered / Unbuffered) → only that child's tasks.
 import { computed } from 'vue'
-import { useRoute, withBase } from 'vitepress'
+import { useRoute, useData, withBase } from 'vitepress'
 import { resolveNode, subtreeTasks, normalizePath } from '../data/docs.js'
 
 const route = useRoute()
+const { site } = useData()
 
-const node = computed(() => resolveNode(route.path))
+// route.path includes the site base (e.g. /dev-notes/go/...), but the links in
+// docs.js are base-less (/go/...). Strip the base so they match.
+function pagePath() {
+  const base = site.value.base
+  let p = route.path
+  if (base && base !== '/' && p.startsWith(base)) p = '/' + p.slice(base.length)
+  return normalizePath(p)
+}
+
+const node = computed(() => resolveNode(pagePath()))
 const tasks = computed(() => (node.value ? subtreeTasks(node.value) : []))
 
 function isActive(link) {
-  return normalizePath(route.path) === normalizePath(link)
+  return pagePath() === normalizePath(link)
 }
 </script>
 
